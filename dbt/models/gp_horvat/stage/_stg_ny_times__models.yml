@@ -1,0 +1,13 @@
+models:
+  - name: stg_horvat__ny_times
+    description: Stage слой источника ny_times_articles
+    config:  
+      materialized: incremental
+      incremental_strategy: append
+      schema: horvat__stage
+      distributed_by: url_hash
+      appendoptimized: true
+      orientation: column
+      compresstype: ZLIB
+      compresslevel: 1
+      blocksize: 32768

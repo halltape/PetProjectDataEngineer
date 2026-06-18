@@ -1,0 +1,5 @@
+sources:
+    - name: horvat__raw_data
+      schema: horvat__raw_data
+      tables:
+        - name: ny_times_articles

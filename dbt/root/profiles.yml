@@ -1,0 +1,23 @@
+dbt_marts:
+  target: gp
+  outputs:
+    click:
+      type: clickhouse
+      schema: default
+      host: clickhouse01
+      port: 8123
+      user: "{{ env_var('CLICKHOUSE_USER') }}"
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      secure: False
+
+    gp:
+      type: greenplum
+      dbname: demo
+      schema: public
+      host: master
+      port: 5432
+      user: "{{ env_var('GREENPLUM_USER') }}"
+      password: "{{ env_var('GREENPLUM_PASSWORD') }}"
+      secure: False
+
+    

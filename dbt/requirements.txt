@@ -1,0 +1,5 @@
+dbt-core
+dbt-greenplum @ git+https://github.com/hovercraft-github/dbt-greenplum.git@develop
+dbt-clickhouse
+airflow-dbt-python==3.2.3
+apache-airflow-providers-common-compat>=1.8.0

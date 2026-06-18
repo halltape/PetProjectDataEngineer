@@ -1,0 +1,38 @@
+models:
+  - name: ods_horvat__ny_times
+    description: ODS слой источника ny_times_articles. 
+    config:  
+      materialized: table
+      сontract: {enforced: true}
+      schema: horvat__ods
+      distributed_by: url_hash
+      appendoptimized: true
+      orientation: column
+      compresstype: ZLIB
+      compresslevel: 1
+      blocksize: 32768
+    columns:
+      - name: url
+        data_type: text
+      - name: url_hash
+        data_type: bigint
+        constraints: 
+          - type: not_null
+      - name: published_date
+        tests:
+          - not_null
+        data_type: date
+      - name: section
+        data_type: text
+      - name: byline
+        data_type: text
+      - name: type
+        data_type: text
+      - name: title
+        data_type: text
+      - name: abstract
+        data_type: text
+      - name: update_date
+        data_type: date
+        tests:
+          - not_null

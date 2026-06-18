@@ -1,0 +1,34 @@
+models:
+  - name: mart_horvat__ny_times
+    description: Главная модель, основной отчет
+    config:  
+      materialized: table
+      schema: horvat__mart
+      distributed_by: url_hash
+      appendoptimized: true
+      orientation: column
+      compresstype: ZLIB
+      compresslevel: 1
+      blocksize: 32768
+      
+  - name: mart_horvat__ny_times__autor_stats
+    description: Вспомогательная модель, отражающая статистику статей по авторам
+    config:  
+      materialized: table
+      schema: horvat__mart
+      appendoptimized: true
+      orientation: column
+      compresstype: ZLIB
+      compresslevel: 1
+      blocksize: 32768
+
+  - name: mart_horvat__ny_times__sections_stats
+    description: Вспомогательная модель, отражающая статистику статей по темам
+    config:  
+      materialized: table
+      schema: horvat__mart
+      appendoptimized: true
+      orientation: column
+      compresstype: ZLIB
+      compresslevel: 1
+      blocksize: 32768
